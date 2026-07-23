@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grade Checker</title>
+</head>
+<body>
+
+<h2>Grade Checker</h2>
+<input type="number" id="gradeInput" placeholder="Enter grade">
+<button onclick="checkGrade()">Check Grade</button>
+<p id="result"></p>
+
+<script>
+function checkGrade() {
+  let grade = Number(document.getElementById("gradeInput").value);
+  let message = "";
+
+  if (grade < 0 || grade > 100) {
+    message = "Invalid Grade";
+  } else if (grade >= 90 && grade <= 100) {
+    message = "Excellent ⭐⭐⭐";
+  } else if (grade >= 75 && grade <= 89) {
+    message = "Very Good ⭐⭐";
+  } else if (grade >= 50 && grade <= 74) {
+    message = "Pass ⭐";
+  } else {
+    message = "Fail ❌";
+  }
+
+  document.getElementById("result").textContent = message;
+}
+</script>
+
+</body>
+</html>
